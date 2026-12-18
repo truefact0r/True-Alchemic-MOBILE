@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>TRUE ALCHEMIST</title>
+<meta name="claude:search" content="True Alchemist is a dark mobile horror puzzle game about drinking pill cocktails against a mad scientist, in the spirit of Buckshot Roulette. Tap pills in turn, drink, read the symptoms and deduce which pills are deadly using a handwritten notebook. Gritty rusty-metal look, Russian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#070709;color:#c9c2b8;font-family:Georgia,serif;overflow:hidden;touch-action:manipulation}
+#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:#070709;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#app::before{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(184,98,7,.28),transparent 55%);animation:fl 5s infinite}
+@keyframes fl{0%,100%{opacity:1}7%{opacity:.4}9%{opacity:1}52%{opacity:.85}54%{opacity:.3}56%{opacity:1}}
+#vig{position:absolute;inset:0;z-index:51;pointer-events:none;box-shadow:inset 0 0 110px 40px #000}
+#grain{position:absolute;inset:-50%;z-index:52;pointer-events:none;opacity:.14;mix-blend-mode:screen;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:gr .5s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.scr.on{display:flex}
+.logo{margin:14dvh 0 0;text-align:center;font:900 min(12vw,62px)/1 Impact,'Arial Black',sans-serif;letter-spacing:.06em;background:linear-gradient(#8d8780,#3a322d 55%,#6b2a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #29b31266) drop-shadow(0 3px 2px #000)}
+.sub{text-align:center;color:#29b312;letter-spacing:.4em;font-size:12px;opacity:.7}
+.mb{margin:auto 0 8dvh;padding:0 8vw;display:flex;flex-direction:column;gap:14px}
+.btn{min-height:56px;padding:0 18px;font:700 17px Georgia,serif;letter-spacing:.12em;color:#d4cdc2;border:1px solid #000;border-radius:3px;background:linear-gradient(#4a423c,#2a2420 50%,#1e1b18);box-shadow:inset 0 1px 0 #6a5f55,0 3px 8px #000,inset 0 0 18px #0008;text-shadow:0 1px 2px #000}
+.btn:active{filter:brightness(.7)}.btn:disabled{opacity:.35}
+.btn.s{min-height:40px;font-size:14px}
+.sk{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;background:#0008;color:#9a9288;border:1px solid #3a322d;padding:8px 12px;font:13px Georgia,serif;border-radius:3px}
+#story{justify-content:center;align-items:center;padding:0 9vw;text-align:center;gap:30px;background:#000}
+#stxt{font-size:20px;line-height:1.5;min-height:9em;display:flex;align-items:center}
+#top{position:relative;height:35%;flex:none;overflow:hidden;border-bottom:2px solid #000}
+#sci{position:absolute;inset:0;width:100%;height:100%}
+#body{transform-box:fill-box;transform-origin:50% 100%;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scaleY(1.025)}}
+#head{transform-box:fill-box;transform-origin:50% 100%}
+#head.j{animation:jk .5s}
+@keyframes jk{20%{transform:rotate(-4deg) translateX(-2px)}50%{transform:rotate(3deg)}80%{transform:rotate(-1deg)}}
+.eye{filter:drop-shadow(0 0 3px #b8ffa8)}
+#say{position:absolute;left:8px;right:8px;top:8px;background:#0a0a0cdd;border:1px solid #3a322d;border-left:3px solid #29b312;padding:9px 11px;font-size:14px;line-height:1.35;box-shadow:0 4px 14px #000;display:flex;flex-direction:column;gap:7px;z-index:3}
+#say svg{vertical-align:middle}
+#next{display:none;align-self:flex-end}
+#mid{height:40%;flex:none;background:radial-gradient(ellipse at 50% 20%,#3a322d,#1e1b18 70%),#1e1b18;box-shadow:inset 0 12px 20px #000a;display:flex;flex-direction:column;justify-content:space-around;padding:4px 6px}
+#tbl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;transform:perspective(520px) rotateX(16deg)}
+.slot{aspect-ratio:1;max-height:76px;display:flex;align-items:center;justify-content:center;border:0;background:radial-gradient(#0006,transparent 70%);padding:0;border-radius:50%}
+.slot svg{filter:drop-shadow(0 5px 3px #000c)}
+.slot.hg{box-shadow:0 0 14px 3px #29b312}.slot.hr{box-shadow:0 0 14px 3px #b00}
+#cups{display:flex;justify-content:space-around;align-items:flex-end;font-size:12px;letter-spacing:.1em}
+.cup{display:flex;flex-direction:column;align-items:center}
+.bub{animation:bu 2s infinite}@keyframes bu{from{transform:translateY(0);opacity:.8}to{transform:translateY(-14px);opacity:0}}
+#bot{flex:1;background:linear-gradient(#2a2420,#14110f);border-top:1px solid #4a423c;display:flex;flex-direction:column;justify-content:space-around;padding:6px 12px}
+#st{text-align:center;font-size:13px;color:#b86207;letter-spacing:.08em}
+.br{display:flex;gap:12px}.br .btn{flex:1}
+.ov{position:absolute;inset:0;display:none;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov.on{display:flex;flex-direction:column}
+#nb{background:#2b2620 linear-gradient(#3a332a,#241f1a);color:#d8d0bd}
+#sheet{z-index:30;background:#000a;justify-content:flex-end}
+#modal{z-index:40;background:#000c;justify-content:center;padding:0 7vw}
+#end{z-index:35;background:#050506;padding:14px;align-items:center;text-align:center;overflow:auto}
+#mbox{background:#1a1714;border:1px solid #4a423c;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 40px #000}
+#mbox h2{margin:0;letter-spacing:.2em;color:#29b312;font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row button,.tabs button,.mks button{background:#2a2420;color:#c9c2b8;border:1px solid #4a423c;padding:10px 14px;font:15px Georgia,serif;min-width:44px}
+button.a{background:#29b312!important;color:#000!important}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
+.nh b{font-size:19px;letter-spacing:.15em}
+.tabs{display:flex;gap:6px;padding:0 12px 8px}.tabs button{flex:1}
+.nbody{flex:1;overflow:auto;padding:0 10px 14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{position:relative;aspect-ratio:1;background:#1e1a15;border:1px solid #4a423c;padding:0;display:flex;align-items:center;justify-content:center}
+.cell em{position:absolute;bottom:1px;right:3px;font:700 11px monospace;color:#ffb347;font-style:normal}
+.cell u{position:absolute;top:0;left:3px;font-size:11px;text-decoration:none;color:#29b312}
+.hr{border-bottom:1px dashed #6a5f55;padding:8px 0}.hr p{margin:4px 0;font-size:13px;opacity:.8}.hr b{color:#7a0404}
+.sb{background:#201c17;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;border-top:2px solid #4a423c}
+.mks{display:flex;gap:6px}
+#ni{width:100%;padding:12px;background:#0d0c0a;color:#e0d8c4;border:1px solid #4a423c;font:15px Georgia,serif;user-select:text}
+#end h1{font:900 38px Impact,sans-serif;letter-spacing:.1em;margin:10px 0}
+#end h1.bad{color:#7a0404;text-shadow:0 0 12px #7a0404}#end h1.ok{color:#29b312}
+.g10{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%;margin:8px 0 14px}
+.rv{display:flex;flex-direction:column;align-items:center;font:700 8px monospace;border-radius:3px}
+.r-skull span,.r-t2 span{color:#e33}.r-t1 span{color:#d80}.r-anti span{color:#4f4}.r-b span{color:#888}
+.f-weak #game{filter:blur(1.5px) saturate(1.3)}
+.f-strong #game{filter:blur(2.5px) contrast(1.2);animation:sh .15s infinite;box-shadow:inset 0 0 80px 30px #7a0404}
+.f-saved #game{animation:wh 1.2s}
+.f-dead #game{filter:blur(3px) brightness(.4) sepia(1) hue-rotate(-30deg) saturate(4)}
+@keyframes sh{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}
+@keyframes wh{0%{filter:brightness(6)}100%{filter:none}}
+.fl #app::after{content:"";position:absolute;inset:0;z-index:60;background:#fff;animation:wh2 1.2s forwards}
+@keyframes wh2{to{opacity:0}}
+</style></head><body>
+<div id="app">
+<div id="grain"></div><div id="vig"></div>
+<section class="scr on" id="menu"><h1 class="logo">TRUE<br>ALCHEMIST</h1><p class="sub">LAB №13</p>
+<div class="mb"><button class="btn" data-i="play" onclick="play()"></button><button class="btn" data-i="set" onclick="settings()"></button><button class="btn" data-i="cred" onclick="credits()"></button><button class="btn" data-i="exit" onclick="exitM()"></button></div></section>
+<section class="scr" id="story"><button class="sk" data-i="skip" onclick="enter(0)"></button><p id="stxt"></p><button class="btn" data-i="next" onclick="ac();storyStep()"></button></section>
+<section class="scr" id="game">
+<div id="top"><svg id="sci" viewBox="0 0 200 130" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="lg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#b86207" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="hg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7a6f64"/><stop offset="1" stop-color="#14110f"/></radialGradient></defs>
+<rect width="200" height="130" fill="#0b0b0e"/><rect width="200" height="130" fill="url(#lg)"/>
+<g id="body"><path d="M25 130Q38 84 100 82Q162 84 175 130Z" fill="#1a1816"/><path d="M84 82l16 26 16-26z" fill="#d8d2c4" opacity=".45"/>
+<g id="head"><ellipse cx="100" cy="54" rx="26" ry="32" fill="url(#hg)"/><path d="M72 46L66 22L80 30L86 10L96 26L108 8L112 28L128 16L126 36L130 48Q120 28 100 28Q80 28 72 46Z" fill="#0d0c0b"/>
+<ellipse class="eye" cx="89" cy="52" rx="6" ry="4" fill="#eaffe0"/><ellipse class="eye" cx="111" cy="52" rx="6" ry="4" fill="#eaffe0"/><circle cx="90" cy="52" r="1.6" fill="#000"/><circle cx="110" cy="52" r="1.6" fill="#000"/>
+<path d="M82 46l14 3M118 46l-14 3" stroke="#0a0a0a" stroke-width="2"/><path d="M84 70Q100 86 116 70Q100 76 84 70Z" fill="#050505" stroke="#7a0404" stroke-width=".8"/><path d="M88 73h24" stroke="#d8d2c4" stroke-width="1.4" stroke-dasharray="2 1.5"/></g></g></svg>
+<div id="say"><p id="sayt" style="margin:0"></p><button id="next" class="btn s" data-i="next" onclick="ac();nextCb&&nextCb()"></button></div><button id="skipb" class="sk" style="display:none;top:auto;bottom:6px" data-i="skip" onclick="startRound()"></button></div>
+<div id="mid"><div id="tbl"></div><div id="cups"></div></div>
+<div id="bot"><div id="st"></div><div class="br"><button class="btn" data-i="nb" onclick="nb(0)"></button><button class="btn" id="drink" data-i="drink" onclick="drink()"></button></div></div>
+</section>
+<div id="nb" class="ov"></div><div id="end" class="ov"></div><div id="sheet" class="ov"></div><div id="modal" class="ov"><div id="mbox"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),sh=a=>{a=[...a];for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const LANG={ru:{play:'ИГРАТЬ',set:'НАСТРОЙКИ',cred:'РАЗРАБОТЧИКИ',exit:'ВЫЙТИ',lang:'Язык',vol:'Громкость',grain:'Помехи VHS/CRT',back:'НАЗАД',skip:'Пропустить',next:'Далее ▸',nb:'БЛОКНОТ',drink:'ВЫПИТЬ',close:'Закрыть',rnd:'Раунд',hist:'История замесов',grid:'Пилюли',note:'Заметка',menu:'В МЕНЮ',sciN:'УЧЁНЫЙ',you:'ТЫ',nobuf:'баффов нет',
+story:['Ты — обанкротившийся учёный. Ночью ты пробрался в заброшенную лабораторию за редкими ингредиентами.','«Ты чё здесь забыл, [ПИИИП]?!» — хозяин лаборатории вырастает из темноты.','Удар дубинкой. Белая вспышка. Темнота. Звон в ушах.','Ты приходишь в себя, пристёгнутый к стулу за ржавым столом.'],
+tut:['В этой коробке 50 разных пилюль, [ПИИИП]. Я только что перемешал их. Тебе не повезло.','На стол высыпаю 10 штук. Берём по очереди, по одной, пока у каждого не будет пять для коктейля.','Пять слабых ядов в стакане — смерть. Или три сильных. Или один Череп, если не достался редкий Антидот. Стимуляторы обостряют чувства на следующий глоток.','Никто не скажет, какая таблетка за что. Записывай в рваный блокнот, [ПИИИП], если хочешь выжить.'],
+sym:{clean:'Вкус мела и горькой химии. Сознание ясное.',weak:'Изжога, лёгкое головокружение.',strong:'Туннельное зрение, тяжёлое сердцебиение, холодный пот… «Ещё капля — и сердце встанет...»',saved:'Вкус ржавчины и ледяной спазм… но через секунду отпускает. «Чуть не сдох... Антидот спас!»',dead:'Остановка сердца. Писк монитора. Тишина.'},
+sci:{clean:'Учёный глотает и скалится: «Сладко, [ПИИИП]!»',weak:'Учёный морщится, но держится.',strong:'Учёный хрипит и бледнеет… но жив.',saved:'Учёный трясётся: «Антидот... [ПИИИП], повезло!»',dead:'Учёный хватается за горло и валится со стула.'},
+dead:'ТЫ МЁРТВ',win:'ТЫ ВЫЖИЛ',winS:'Ты пережил шесть раундов. Лаборатория №13 отпускает тебя... пока.',winD:'Безумный учёный отравился собственным зельем. Ремни ослабли.',
+credT:'ДОСЬЕ // ЛАБОРАТОРИЯ №13',credA:'Автор и геймдизайн',exitM:'Ремни затянуты. Из этой лаборатории выхода нет...',
+pick:'Твой ход: бери пилюлю.',wait:'Учёный выбирает...',ready:'Пять пилюль собраны. Пей.',xr:'Рентген-зрачок: одна пилюля светится ',g:'зелёным (безопасна).',r:'красным (опасна).',taste:'Обострённый вкус выдал',
+rn:{b:'Пустышка',t1:'Токсин I',t2:'Токсин II',taste:'Стимулятор (вкус)',xray:'Стимулятор (рентген)',iron:'Стимулятор (желудок)',skull:'Череп',anti:'Антидот'},buf:{taste:'Вкус',xray:'Рентген',iron:'Желудок'}},
+en:{play:'PLAY',set:'SETTINGS',cred:'CREDITS',exit:'EXIT',lang:'Language',vol:'Volume',grain:'VHS/CRT grain',back:'BACK',skip:'Skip',next:'Next ▸',nb:'NOTEBOOK',drink:'DRINK',close:'Close',rnd:'Round',hist:'Cocktail log',grid:'Pills',note:'Note',menu:'MENU',sciN:'SCIENTIST',you:'YOU',nobuf:'no buffs',
+story:['You’re a bankrupt scientist. At night you sneaked into an abandoned lab for rare ingredients.','“What the [BEEP] are you doing here?!” The lab’s owner looms out of the dark.','A club swing. White flash. Darkness. Ringing in your ears.','You wake up strapped to a chair at a rusty table.'],
+tut:['This box holds 50 different pills, [BEEP]. I just shuffled them. Bad luck for you.','I dump 10 on the table. We take them one by one until each of us has five for a cocktail.','Five weak poisons in one glass kill you. So do three strong ones. Or a single Skull, unless you got a rare Antidote. Stimulants sharpen you for the next sip.','Nobody tells you what each pill does. Write it in your torn notebook, [BEEP], if you want to live.'],
+sym:{clean:'Taste of chalk and bitter chemicals. Mind clear.',weak:'Heartburn, mild dizziness.',strong:'Tunnel vision, heavy heartbeat, cold sweat… “One more drop and my heart stops...”',saved:'Taste of rust and an icy spasm… then it lets go. “Nearly died... the Antidote saved me!”',dead:'Cardiac arrest. Monitor whine. Silence.'},
+sci:{clean:'The scientist gulps and grins: “Sweet, [BEEP]!”',weak:'The scientist winces but holds on.',strong:'The scientist wheezes and goes pale… but lives.',saved:'The scientist shakes: “Antidote... [BEEP], lucky!”',dead:'The scientist clutches his throat and falls off his chair.'},
+dead:'YOU DIED',win:'YOU SURVIVED',winS:'You survived six rounds. Lab No. 13 lets you go... for now.',winD:'The mad scientist poisoned himself with his own brew. The straps loosen.',
+credT:'DOSSIER // LAB No. 13',credA:'Author & game design',exitM:'The straps are tight. There is no way out of this lab...',
+pick:'Your turn: take a pill.',wait:'The scientist is choosing...',ready:'Five pills ready. Drink.',xr:'X-ray pupil: one pill glows ',g:'green (safe).',r:'red (dangerous).',taste:'Sharpened taste revealed',
+rn:{b:'Dummy',t1:'Toxin I',t2:'Toxin II',taste:'Stimulant (taste)',xray:'Stimulant (x-ray)',iron:'Stimulant (stomach)',skull:'Skull',anti:'Antidote'},buf:{taste:'Taste',xray:'X-ray',iron:'Stomach'}}};
+const MK=['?','OK','BUF','TOX','SKL'],AB={b:'—',t1:'T1',t2:'T2',taste:'BUF',xray:'BUF',iron:'BUF',skull:'SKL',anti:'ANT'};
+let L='ru',vol=.6,grain=true,G=null,busy=0,nextCb=null,AC,HG,pid=0,si=0;
+const T=k=>LANG[L][k];
+/* audio */
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();HG=AC.createGain();HG.gain.value=.12*vol;const f=AC.createBiquadFilter();f.frequency.value=140;[48,51].forEach(x=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=x;o.connect(f);o.start()});f.connect(HG).connect(AC.destination)}catch(e){}}AC&&AC.state=='suspended'&&AC.resume()}
+function tone(f,d,ty='sine',v=.3,f2){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);f2&&o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(Math.max(v*vol,.001),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start();o.stop(t+d)}
+const click=()=>tone(220,.08,'square',.25,70),clink=()=>{tone(2600,.35,'sine',.15);tone(3900,.25,'sine',.08)},gulp=()=>tone(260,.6,'triangle',.4,70),beep=()=>tone(1000,.6,'square',.12),thud=()=>tone(80,.5,'sine',.9,25),flat=()=>tone(900,2.4,'sine',.15);
+const heart=n=>{for(let i=0;i<n;i++)setTimeout(()=>{tone(55,.18,'sine',.9);setTimeout(()=>tone(48,.15,'sine',.7),180)},i*800)};
+/* pills */
+const COL=[['#e8e4d8','#b9b3a0'],['#b22222','#e8e4d8'],['#2a5fa8','#cfd8e6'],['#d9a21b','#f2e3a6'],['#2f7a3a','#a8d4a0'],['#6b2d7a','#d8b8e0'],['#c9622b','#f1c9a8'],['#3a3a3f','#9a9aa5'],['#a8324a','#f0b6c2'],['#3c8d8d','#bfe4e4']];
+const SH=["M20 5a15 15 0 1 0 .01 0z","M10 13h20a7 7 0 0 1 0 14H10a7 7 0 0 1 0-14z","M20 4L35 20L20 36L5 20z","M20 5L36 34H4z","M12 6h16l9 14-9 14H12L3 20z"];
+function pill(p,s=44){const d=SH[p.s],[a,b]=COL[p.c],x=p.c%5,k='k'+pid++;
+let o=`<svg viewBox="0 0 40 40" width="${s}" height="${s}"><defs><clipPath id="${k}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${a}"${x==4?' fill-opacity=".65"':''}/><g clip-path="url(#${k})">`;
+if(x==1)o+=`<rect x="20" width="20" height="40" fill="${b}"/>`;
+if(x==2)for(let i=0;i<9;i++)o+=`<circle cx="${8+i*7%25}" cy="${10+i*11%22}" r="1.6" fill="${b}"/>`;
+if(x==3)o+=`<rect y="17" width="40" height="6" fill="${b}"/>`;
+if(x==4)o+=`<path d="${d}" transform="translate(5 5) scale(.75)" fill="${b}" fill-opacity=".5"/>`;
+return o+`<rect y="26" width="40" height="14" fill="#000" opacity=".25"/></g><path d="${d}" fill="none" stroke="#000" stroke-opacity=".6"/><ellipse cx="15" cy="12" rx="6" ry="2.5" fill="#fff" opacity=".4" transform="rotate(-20 15 12)"/></svg>`}
+/* ui helpers */
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));$('#'+id).classList.add('on')}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));G&&$('#game').classList.contains('on')&&draw()}
+function gr(){$('#grain').style.display=grain?'block':'none'}
+function setL(l){L=l;applyLang();settings()}
+function setV(v){vol=v/100;HG&&(HG.gain.value=.12*vol)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function mclose(){$('#modal').classList.remove('on')}
+function settings(){modal(`<h2>${T('set')}</h2><div class="row">${T('lang')}<span><button class="${L=='ru'?'a':''}" onclick="setL('ru')">RU</button> <button class="${L=='en'?'a':''}" onclick="setL('en')">EN</button></span></div><div class="row">${T('vol')}<input type="range" min="0" max="100" value="${vol*100}" oninput="setV(this.value)"></div><div class="row">${T('grain')}<button class="${grain?'a':''}" onclick="grain=!grain;gr();settings()">${grain?'ON':'OFF'}</button></div><button class="btn" onclick="mclose()">${T('back')}</button>`)}
+function credits(){modal(`<h2>${T('credT')}</h2><p style="font-family:monospace;line-height:1.7;margin:0">${T('credA')}:<br><b style="color:#ffb347">True Factor</b><br>«Лаборатория №13 // True Factor Production»</p><button class="btn" onclick="mclose()">${T('back')}</button>`)}
+function exitM(){modal(`<h2>TERMINAL</h2><p style="font-family:monospace;margin:0;color:#29b312">&gt; ${T('exitM')}</p><button class="btn" onclick="mclose()">${T('back')}</button>`)}
+function say(t,cb,h){const e=$('#sayt');h?e.innerHTML=t:e.textContent=t;/\[(ПИИИП|BEEP)\]/.test(t)&&beep();nextCb=cb;$('#next').style.display=cb?'block':'none';const hd=$('#head');hd.classList.remove('j');void hd.getBoundingClientRect();hd.classList.add('j')}
+function flash(){const a=$('#app');a.classList.remove('fl');void a.offsetWidth;document.body.classList.add('fl');setTimeout(()=>document.body.classList.remove('fl'),1300)}
+function fx(k){const a=$('#app');a.className='f-'+k;if(k=='strong')heart(3);if(k=='saved')flash();if(k=='dead')flat();setTimeout(()=>a.className='',3000)}
+/* flow */
+function play(){ac();newGame();show('story');si=0;storyStep()}
+function storyStep(){const s=T('story');if(si>=s.length)return enter(1);const t=s[si];$('#stxt').textContent=t;/\[(ПИИИП|BEEP)\]/.test(t)&&beep();if(si==2){thud();flash()}si++}
+function enter(tut){show('game');draw();if(tut){$('#skipb').style.display='block';tutorial(0)}else startRound()}
+function tutorial(i){if(i>=4)return startRound();say(T('tut')[i],()=>tutorial(i+1))}
+function newGame(){const P=[];for(let s=0;s<5;s++)for(let c=0;c<10;c++)P.push({s,c,id:s*10+c});
+const R=sh([...Array(10).fill('b'),...Array(15).fill('t1'),...Array(11).fill('t2'),...['taste','xray','iron'].flatMap(x=>[x,x,x]),'skull','skull','skull','anti','anti']);
+P.forEach((p,i)=>p.r=R[i]);G={P,round:1,act:{},mk:{},nt:{},hist:[],pool:[],table:[],mine:[],his:[],hint:-1};busy=0}
+function startRound(){$('#skipb').style.display='none';if(G.pool.length<10)G.pool=sh(G.P);G.table=G.pool.splice(0,10);G.mine=[];G.his=[];G.hint=-1;busy=0;
+if(G.act.xray){G.hint=Math.random()*10|0;G.hintOk=!['t1','t2','skull'].includes(G.table[G.hint].r)}
+draw();say(T('pick')+(G.hint>=0?' '+T('xr')+(G.hintOk?T('g'):T('r')):''))}
+const bk=(n,c)=>`<svg viewBox="0 0 40 50" width="46" height="56"><path d="M8 4h24l-3 42H11z" fill="#9fc6c2" fill-opacity=".12" stroke="#bcd" stroke-opacity=".5"/><path d="M10 ${46-n*7}H30L29 46H11Z" fill="${c}" fill-opacity=".8"/>${n?`<circle class="bub" cx="18" cy="40" r="1.5" fill="#fff" opacity=".6"/><circle class="bub" style="animation-delay:.8s" cx="24" cy="38" r="1.2" fill="#fff" opacity=".6"/>`:''}</svg>`;
+function draw(){$('#tbl').innerHTML=G.table.map((p,i)=>p?`<button class="slot ${G.hint==i?(G.hintOk?'hg':'hr'):''}" onclick="take(${i})">${pill(p,58)}</button>`:'<i class="slot"></i>').join('');
+$('#cups').innerHTML=`<div class="cup">${bk(G.his.length,'#7a0404')}${T('sciN')} ${G.his.length}/5</div><div class="cup">${bk(G.mine.length,'#29b312')}${T('you')} ${G.mine.length}/5</div>`;
+const b=Object.keys(G.act).map(k=>T('buf')[k]).join(', ')||T('nobuf');$('#st').textContent=`${T('rnd')} ${G.round}/6 · ${b}`;
+$('#drink').disabled=!(G.mine.length==5&&G.his.length==5)||!!busy}
+function take(i){if(busy||!G.table[i]||G.mine.length>=5)return;ac();click();G.mine.push(G.table[i]);G.table[i]=null;if(G.hint==i)G.hint=-1;busy=1;draw();say(T('wait'));
+setTimeout(()=>{const a=G.table.map((p,j)=>p?j:-1).filter(j=>j>=0);if(a.length){const j=a[Math.random()*a.length|0];G.his.push(G.table[j]);G.table[j]=null;if(G.hint==j)G.hint=-1;clink()}busy=0;draw();say(G.mine.length>=5&&G.his.length>=5?T('ready'):T('pick'))},650)}
+function ev(c,a){const n=r=>c.filter(p=>p.r==r).length;let t1=n('t1'),t2=n('t2'),sk=n('skull'),an=n('anti'),saved=0;
+if(a.iron){if(t2)t2--;else if(t1)t1--}
+for(let i=0;i<an;i++){if(sk){sk--;saved=1}else if(t1)t1=0}
+const pts=t1+2*t2,dead=sk>0||pts>=5;return{dead,k:dead?'dead':saved?'saved':pts>=3?'strong':pts>0?'weak':'clean'}}
+function drink(){if(busy||G.mine.length<5||G.his.length<5)return;ac();busy=1;draw();
+const a=G.act,r=ev(G.mine,a),s=ev(G.his,{}),ng={};G.hist.push({ids:G.mine.map(p=>p.id),k:r.k});
+G.mine.forEach(p=>['taste','xray','iron'].includes(p.r)&&(ng[p.r]=1));
+const tp=a.taste?G.mine[Math.random()*5|0]:null;gulp();
+setTimeout(()=>{fx(r.k);say(T('sym')[r.k])},700);
+if(r.dead)return setTimeout(()=>end(0),3600);
+let d=3600;
+if(tp){setTimeout(()=>say(T('taste')+': '+pill(tp,22)+' '+T('rn')[tp.r],0,1),d);d+=2800}
+if(s.dead){setTimeout(()=>{say(T('sci').dead);flat()},d);return setTimeout(()=>end(1,0),d+3000)}
+setTimeout(()=>say(T('sci')[s.k]),d);d+=2800;
+setTimeout(()=>{G.act=ng;G.round++;if(G.round>6)end(1,1);else startRound()},d)}
+function end(w,six){busy=1;const rv=G.P.map(p=>`<div class="rv r-${p.r}">${pill(p,30)}<span>${AB[p.r]}</span></div>`).join('');
+$('#end').innerHTML=`<h1 class="${w?'ok':'bad'}">${w?T('win'):T('dead')}</h1><p>${w?(six?T('winS'):T('winD')):T('sym').dead}</p><div class="g10">${rv}</div><button class="btn" onclick="$('#end').classList.remove('on');show('menu')">${T('menu')}</button>`;$('#end').classList.add('on')}
+/* notebook */
+function nb(t){if(!G)return;$('#nb').classList.add('on');renderNb(t||0)}
+function renderNb(t){let h=`<div class="nh"><b>${T('nb')}</b><button class="btn s" onclick="$('#nb').classList.remove('on')">${T('close')}</button></div><div class="tabs"><button class="${t?'':'a'}" onclick="renderNb(0)">${T('grid')}</button><button class="${t?'a':''}" onclick="renderNb(1)">${T('hist')}</button></div><div class="nbody">`;
+if(!t)h+='<div class="g5">'+G.P.map(p=>`<button class="cell" onclick="mark(${p.id})">${pill(p,48)}<em>${MK[G.mk[p.id]||0]}</em>${G.nt[p.id]?'<u>✎</u>':''}</button>`).join('')+'</div>';
+else h+=G.hist.length?G.hist.map((x,i)=>`<div class="hr"><b>${T('rnd')} ${i+1}</b><div>${x.ids.map(id=>pill(G.P[id],30)).join('')}</div><p>${T('sym')[x.k]}</p></div>`).join(''):'<p>—</p>';
+$('#nb').innerHTML=h+'</div>'}
+function mark(id){const p=G.P[id];$('#sheet').innerHTML=`<div class="sb">${pill(p,64)}<div class="mks">${MK.map((m,i)=>`<button class="${(G.mk[id]||0)==i?'a':''}" onclick="G.mk[${id}]=${i};mark(${id})">${m}</button>`).join('')}</div><input id="ni" maxlength="60" placeholder="${T('note')}" value="${esc(G.nt[id]||'')}" oninput="G.nt[${id}]=this.value"><button class="btn" onclick="$('#sheet').classList.remove('on');renderNb(0)">OK</button></div>`;$('#sheet').classList.add('on')}
+document.addEventListener('pointerdown',ac,{once:true});
+applyLang();gr();
+</script></body></html>
